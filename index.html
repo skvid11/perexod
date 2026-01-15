@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Переход в Telegram Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0088cc 0%, #1c93d1 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .telegram-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .telegram-name {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .telegram-name i {
+            font-size: 36px;
+        }
+        
+        .telegram-name h2 {
+            font-size: 28px;
+        }
+        
+        .telegram-description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .telegram-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .feature {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-container {
+            margin-top: 30px;
+        }
+        
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(to right, #0088cc, #2ca5e0);
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #0077b3, #1e8bc3);
+        }
+        
+        .telegram-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .telegram-btn i {
+            font-size: 24px;
+        }
+        
+        .instructions {
+            margin-top: 40px;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .qr-code {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #0088cc, #2ca5e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+        }
+        
+        .qr-placeholder i {
+            font-size: 50px;
+            color: white;
+        }
+        
+        .qr-text {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .countdown {
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #ffeb3b;
+        }
+        
+        .mobile-alert {
+            background-color: rgba(255, 235, 59, 0.2);
+            border-left: 4px solid #ffeb3b;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: left;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .telegram-btn {
+                padding: 16px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .telegram-features {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .telegram-name h2 {
+                font-size: 1.5rem;
+            }
+            
+            .telegram-btn {
+                width: 100%;
+                padding: 18px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fab fa-telegram"></i>
+        </div>
+        
+        <h1>Telegram Web</h1>
+        <p class="subtitle">Веб-версия популярного мессенджера Telegram для общения с любого устройства</p>
+        
+        <div class="telegram-card">
+            <div class="telegram-name">
+                <i class="fab fa-telegram-plane"></i>
+                <h2>Telegram в браузере</h2>
+            </div>
+            
+            <p class="telegram-description">
+                Используйте Telegram прямо в вашем браузере без установки приложения. 
+                Полный доступ к чатам, каналам, группам и всем функциям Telegram на компьютере или планшете.
+            </p>
+            
+            <div class="telegram-features">
+                <div class="feature">Синхронизация с телефоном</div>
+                <div class="feature">Шифрование сообщений</div>
+                <div class="feature">Группы до 200 000 участников</div>
+                <div class="feature">Обмен файлами до 2 ГБ</div>
+            </div>
+            
+            <div class="btn-container">
+                <a href="https://telegram-web-5.preview.emergentagent.com/" class="telegram-btn" id="telegram-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    Открыть Telegram Web
+                </a>
+                <div class="countdown" id="countdown">Автопереход через: 10 секунд</div>
+            </div>
+            
+            <div class="mobile-alert">
+                <strong><i class="fas fa-mobile-alt"></i> Для мобильных устройств:</strong> Рекомендуем использовать официальное приложение Telegram из App Store или Google Play для лучшего опыта.
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Как начать пользоваться:</h3>
+            <ol>
+                <li>Нажмите кнопку "Открыть Telegram Web" выше</li>
+                <li>Откройте приложение Telegram на вашем телефоне</li>
+                <li>Перейдите в Настройки → Устройства → Подключить устройство</li>
+                <li>Наведите камеру телефона на QR-код ниже для сканирования</li>
+                <li>Готово! Ваши чаты синхронизированы на всех устройствах</li>
+            </ol>
+            
+            <div class="qr-code">
+                <div class="qr-placeholder">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <div class="qr-text">Отсканируйте QR-код<br>в приложении Telegram</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Этот сайт является переходником для быстрого доступа к Telegram Web</p>
+            <p>Telegram — зарегистрированная торговая марка Telegram Messenger LLP</p>
+        </div>
+    </div>
+
+    <script>
+        // Автоматический редирект через 10 секунд
+        let seconds = 10;
+        const countdownElement = document.getElementById('countdown');
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        
+        function updateCountdown() {
+            seconds--;
+            countdownElement.textContent = `Автопереход через: ${seconds} секунд`;
+            
+            if (seconds <= 0) {
+                clearInterval(countdownInterval);
+                window.location.href = "https://telegram-web-5.preview.emergentagent.com/";
+            }
+        }
+        
+        // Обработчик для кнопки - открытие в новом окне
+        document.getElementById('telegram-link').addEventListener('click', function(e) {
+            // Останавливаем отсчет, так как пользователь сам нажал
+            clearInterval(countdownInterval);
+            countdownElement.textContent = "Переход выполняется...";
+            
+            // Открываем в новом окне
+            window.open(this.href, '_blank');
+            return false; // Предотвращаем открытие в текущем окне
+        });
+        
+        // Добавим небольшой визуальный эффект при наведении на карточку
+        const telegramCard = document.querySelector('.telegram-card');
+        telegramCard.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        telegramCard.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+        
+        // Добавим дополнительную интерактивность
+        const features = document.querySelectorAll('.feature');
+        features.forEach(feature => {
+            feature.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.2s ease';
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+            });
+            
+            feature.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+        
+        // Анимация для QR-кода
+        const qrPlaceholder = document.querySelector('.qr-placeholder');
+        qrPlaceholder.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05) rotate(5deg)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        qrPlaceholder.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1) rotate(0)';
+        });
+    </script>
+</body>
+</html>
